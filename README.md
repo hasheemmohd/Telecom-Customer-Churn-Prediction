@@ -1,72 +1,74 @@
-# Telecom Customer Churn Prediction
+# A Comparative Evaluation of Explainable Machine Learning Models for Customer Churn Prediction in the Telecommunications Sector
 
-## Project Overview
+## Project overview
 
-This project compares explainable machine learning models for customer churn prediction in the telecommunications sector. It evaluates Logistic Regression, Random Forest and Gradient Boosting using predictive performance, probability calibration and explanation-stability analysis.
-
-The project was developed as part of the MSc Information Technology with Data Analytics programme at the University of the West of Scotland.
-
-## Dataset
-
-The analysis uses the publicly available IBM Telco Customer Churn dataset.
-
-- Records: 7,043
-- Columns: 21
-- Predictors: 19 (excluding customer ID and churn outcome)
-- Target: customer churn (`Yes` / `No`)
-
-The notebook downloads the source CSV when it is not present and verifies it against the SHA-256 fingerprint used in the analysis. The dataset itself is not included in this repository.
-
-Dataset source: https://github.com/IBM/telco-customer-churn-on-icp4d
-
-## Models and Evaluation
-
-The analysis compares:
+This project compares three machine-learning classifiers for telecommunications customer churn prediction:
 
 - Logistic Regression
 - Random Forest
 - Gradient Boosting
 
-Evaluation includes ROC-AUC, average precision, precision, recall, F1-score, Brier score, bootstrap confidence intervals, calibration analysis and grouped SHAP-style feature attribution with repeated-fit stability checks.
+As described in the UK7003 project report, the comparison considers ranking performance, classification performance at validation-selected thresholds, probability calibration, probability-scale SHAP explanations, and explanation stability across repeated model refits. The study is an internal comparison using the IBM Telco Customer Churn dataset; it does not establish prospective performance at another provider or the effect of retention interventions.
 
-The report and notebook contain the detailed methodology, results, figures and limitations.
+## Dataset
 
-## Repository Structure
+The study uses the publicly accessible IBM Telco Customer Churn dataset. The report records 7,043 customer records and 21 raw columns. After excluding the customer identifier and churn target, 19 predictors remain.
 
-- `Project_Report_Redacted.docx` – Project report with personal identifiers removed.
-- `UK7003_Telecom_Churn_Analysis.ipynb` – Reproducible analysis notebook.
-- `requirements.txt` – Python dependencies.
-- `.gitignore` – Excludes local datasets, generated results and temporary files.
+The report's data audit records 1,869 churned customers (26.54%), 11 missing `TotalCharges` values (all at zero tenure), no discarded rows, and no duplicate customer identifiers. The analysis uses stratified training, validation and test partitions:
 
-## Software Requirements
+| Partition | Records | Churned | Churn rate |
+|---|---:|---:|---:|
+| Training | 4,225 | 1,121 | 26.53% |
+| Validation | 1,409 | 374 | 26.54% |
+| Test | 1,409 | 374 | 26.54% |
 
-- Python 3.12
-- Jupyter Notebook or JupyterLab
-- Packages listed in `requirements.txt`
+The dataset is obtained from IBM's archived repository. The notebook checks the source file fingerprint before analysis; the dataset itself is not included in this repository.
 
-## Installation and Execution
+Source: https://github.com/IBM/telco-customer-churn-on-icp4d
 
-1. Install Python 3.12.
-2. Clone or download this repository.
-3. Create and activate a virtual environment.
-4. Install dependencies:
+## Analysis described in the report
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+The report describes preprocessing fitted using training data, hyperparameter selection using training data, and classification-threshold selection using validation data. The final model comparison uses the held-out test partition.
 
-5. Open the notebook:
+Evaluation measures include ROC-AUC, average precision, precision, recall, F1-score, confusion matrices, Brier scores and calibration curves. Paired bootstrap intervals compare the ensemble models with Logistic Regression. Probability-scale SHAP explanations are estimated for 128 test records and three selected individual cases. Ten bootstrap refits per classifier are used to assess global feature-rank overlap, full-rank correlation and local contribution-direction agreement.
 
-   ```bash
-   jupyter notebook UK7003_Telecom_Churn_Analysis.ipynb
-   ```
+The report's detailed research design, results, discussion and limitations are in the Word document.
 
-6. Run the notebook cells from top to bottom. The notebook downloads and verifies the IBM CSV if it is not already available, then creates a `results/` directory for generated outputs.
+## Repository contents
 
-## Data and Reproducibility
+- `Project_Report_Redacted_Final.docx` — report document with personal identifiers removed.
+- `UK7003_Telecom_Churn_Analysis.ipynb` — analysis notebook.
+- `requirements.txt` — Python packages required by the notebook.
+- `.gitignore` — excludes the downloaded dataset, generated results and local environment files.
 
-The IBM dataset is obtained separately at runtime and is not committed to this repository. Generated results and local data files are excluded by `.gitignore`. The notebook records the dataset fingerprint and analysis outputs to support reproducibility.
+## Environment and installation
 
-## Research Limitations
+The report states that the software versions used for the run are recorded in `results/evaluation.json`. The exact version numbers are therefore written to that generated file when the notebook completes; they are not listed individually in the report text.
 
-The project evaluates models using the specified public dataset and experimental split. Results should be interpreted within that dataset and study design. Predictive associations do not establish causation, and model explanations should not be treated as direct evidence of causal effects or as automatic customer-retention decisions.
+Create and activate a virtual environment, then install the notebook dependencies:
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+# macOS/Linux
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Open the notebook and run its cells in order:
+
+```bash
+jupyter notebook UK7003_Telecom_Churn_Analysis.ipynb
+```
+
+The notebook downloads and verifies the dataset if it is not already available, then writes the evaluation record, tables and figures to `results/`. Generated results are not included in the repository; they are created when the notebook is run.
+
+## Limitations
+
+The report treats the results as an internal comparison on this cross-sectional public dataset. They should not be interpreted as evidence of future performance at another telecommunications provider, causal explanations of churn, or the effectiveness of contacting customers with retention offers. The three local examples in the report were retained customers, which limits what those illustrations can show about churned customers.
+
+## Generative AI disclosure
+
+The report states: “The accompanying evaluation notebook and code, numerical outputs and figures were produced with generative AI assistance as part of this report revision. They should be credited in accordance with the applicable university disclosure requirements.” Follow the specific UK7003 assessment instructions and applicable University requirements when submitting or sharing this work.

@@ -1,3 +1,5 @@
+# Runtime dependencies used by the analysis notebook.
+# Exact package versions for a completed run are recorded in results/evaluation.json.
 numpy
 pandas
 scipy
