@@ -1,0 +1,17 @@
+# Downloaded IBM dataset and generated evaluation outputs
+Telco-Customer-Churn.csv
+results/
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
